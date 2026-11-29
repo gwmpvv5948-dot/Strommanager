@@ -92,3 +92,28 @@ Der Tagesverlauf nutzt die bereits geladene HA-SoC-Historie ab lokaler Mitternac
 Explizite Messlücken unterbrechen die Linie; Min/Max beziehen sich auf die
 verfügbaren Tagesmesspunkte. Keine zusätzlichen Gerätebefehle und keine
 Änderung von Betriebsart, Schwellen oder Regelung.
+
+
+### Jahresverbrauch und Zählerwechsel
+
+Die Übersicht zeigt **Stromverbrauch des aktuellen Jahres** als Netzbezug plus
+Erzeugung von Dach, Garage und Schuppen minus Einspeisung. Die Jahresdifferenzen
+werden im Hintergrund aus den HA-Langzeitstatistiken berechnet, mit der Zeitzone
+von Home Assistant. Aktuelle Messwerte ergänzen den seit dem letzten vollständigen
+Statistikintervall aufgelaufenen Rest. Die Statistiken werden stündlich neu geladen.
+
+Unter **Einstellungen → Jahresbilanz** lassen sich Datum des Netz-Zählerwechsels
+und die tatsächlichen Anfangsstände des neuen Bezugs-/Einspeisezählers ändern.
+Voreinstellung: 12.10.2026, beide Anfangsstände 0 kWh. Der alte Zähler wird bis zum
+Ende des Wechseltags berücksichtigt; das setzt voraus, dass er nach dem Ausbau
+nicht weiterzählt. Beim neuen Zähler zählt auch Energie vor der ersten späteren
+HA-Aufzeichnung ab seinem konfigurierten Einbaustand. Nach dem Wechseljahr zählen
+nur noch die neuen Zähler mit ihrem jeweiligen Jahresanfangsstand.
+Die sieben Quellen sind unter **Verwendete Entitäten** anpassbar.
+
+**Berechnung und Zählerwechsel** zeigt die Aufteilung je Zähler und PV-Anlage.
+Fehlt eine notwendige Jahresanfangsstatistik, erscheint kein erfundener Gesamtwert.
+Die Bilanz umfasst auch Tesla und Verluste; Änderungen des Speicherfüllstands
+zwischen Jahresanfang und heute werden nicht korrigiert.
+Der neue HA-Sensor **Stromverbrauch Jahr** stellt den Wert in kWh und kompakte
+Attribute für Jahr, Datenstand, Bezug, Erzeugung, Einspeisung und Hinweise bereit.

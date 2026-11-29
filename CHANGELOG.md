@@ -1,3 +1,10 @@
+## 0.1.137
+
+- Neue Jahresverbrauchs-Kachel: Netzbezug + Dach/Garage/Schuppen-Erzeugung − Einspeisung, jeweils ab dem 1. Januar in der HA-Zeitzone.
+- Zählerwechsel mit getrennten alten/neuen Bezugs- und Einspeisezählern; voreingestellt auf den 12.10.2026. Physische Anfangsstände der neuen Zähler sind unter Jahresbilanz einstellbar (Voreinstellung 0 kWh). Erst später erfasste HA-Messwerte werden nicht als Einbaustände abgezogen.
+- Verwendet resetbereinigte HA-Langzeitstatistiken und ergänzt aktuelle Messwerte genau einmal. Stündlicher Hintergrundabruf; fehlende Jahresanfangsstände bleiben unbekannt.
+- Aufklappbare Aufschlüsselung je Zähler und PV-Anlage, zusätzlich HA-Sensor „Stromverbrauch Jahr“. Automatischer Jahreswechsel; Folgejahre verwenden nur die neuen Netz-Zähler.
+
 ## 0.1.136
 
 - PV-Prognose mit umschaltbarer lokaler Verschattung, Solcast-Vergleich und Details je Halbstunde.

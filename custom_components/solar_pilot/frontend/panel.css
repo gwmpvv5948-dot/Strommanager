@@ -2639,3 +2639,16 @@ details summary {
 .chart-legend .legend-shade{background:#16886c}
 .chart-legend .legend-reference{background:repeating-linear-gradient(90deg,#bd861a 0 5px,transparent 5px 8px)}
 .pv-shade-detail{min-height:1.5em}
+
+.annual-energy-summary{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:12px 0 20px}
+.annual-energy-total{font-size:clamp(28px,4vw,40px);line-height:1.2}
+.annual-energy-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.annual-energy-equation>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.annual-energy-equation span{font-size:13px;color:var(--secondary-text-color)}
+.annual-energy-equation strong{font-size:20px}
+.annual-energy-equation>div:first-child strong{color:#79b9eb}
+.annual-energy-equation>div:nth-child(3) strong{color:#e8ba44}
+.annual-energy-details{margin-top:18px}
+.annual-energy-rows{margin:14px 0;display:grid;gap:8px}
+.annual-energy-rows>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.annual-energy-equation{gap:7px}.annual-energy-equation strong{font-size:15px}.annual-energy-equation span{font-size:11px}.annual-energy-summary{gap:6px}}

@@ -37,6 +37,11 @@ class Settings:
     buffer_kwh: float = .5
     efficiency: float = .9
     margin_w: float = 200
+    annual_change_year: int = 2026
+    annual_change_month: int = 10
+    annual_change_day: int = 12
+    annual_new_import_start_kwh: float = 0.0
+    annual_new_export_start_kwh: float = 0.0
     benefit_monthly_base_eur: float = 0.0
     benefit_initial_savings_eur: float = 0.0
     feed_in_eur_kwh: float = .082
@@ -58,14 +63,21 @@ class Settings:
                 raise ValueError(f.name)
             if isinstance(value, (int, float)) and not isfinite(value):
                 raise ValueError(f.name)
-        for name in ("phases", "min_amps", "max_amps", "start_amps", "tesla_min_charge_amps", "cloud_interval_s",
+        for name in ("annual_change_year", "annual_change_month", "annual_change_day", "phases", "min_amps", "max_amps", "start_amps", "tesla_min_charge_amps", "cloud_interval_s",
                      "meter_max_age_s", "car_max_age_s", "forecast_max_age_s", "minimum_pause_s"):
             if type(getattr(self, name)) is not int:
                 raise ValueError(name)
         for name in ("grid_export_positive", "battery_charge_positive", "grid_renewable_enabled", "planner_control_enabled", "planner_ev_enabled", "planner_price_enabled"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(name)
+        from datetime import date
+        try:
+            date(self.annual_change_year, self.annual_change_month, self.annual_change_day)
+        except ValueError as exc:
+            raise ValueError("annual_change_day: ungültiges Zählerwechseldatum") from exc
         ranges = {
+            "annual_change_year": (2000, 2100), "annual_change_month": (1, 12), "annual_change_day": (1, 31),
+            "annual_new_import_start_kwh": (0, 10000000), "annual_new_export_start_kwh": (0, 10000000),
             "planner_price_weight": (0, 10), "planner_ev_price_ct": (-100, 500),
             "planner_ev_capacity_kwh": (1, 200), "planner_ev_efficiency": (.5, 1), "planner_ev_grid_share": (0, 100),
             "planner_terminal_soc": (0, 100), "planner_ee_weight_eur_kwh": (0, 5), "planner_cycle_eur_kwh": (0, 5),

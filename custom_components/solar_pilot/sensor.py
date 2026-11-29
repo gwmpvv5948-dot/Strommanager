@@ -8,6 +8,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from .const import DOMAIN, VERSION
 
 DEFINITIONS = (
+    ("annual_consumption", "Stromverbrauch Jahr", "kWh", "mdi:home-lightning-bolt"),
     ("consumption_remaining", "Hausverbrauch Restprognose", "kWh", "mdi:home-analytics"),
     ("consumption_training", "Verbrauchsprognose Lernstunden", "h", "mdi:school"),
     ("consumption_error", "Verbrauchsprognose mittlerer Fehler", "kWh", "mdi:chart-bell-curve"),
@@ -41,6 +42,9 @@ class PilotSensor(SensorEntity):
         self._attr_native_unit_of_measurement = unit
         if key in ("consumption_remaining", "consumption_error"):
             self._attr_device_class = SensorDeviceClass.ENERGY
+        if key == "annual_consumption":
+            self._attr_device_class = SensorDeviceClass.ENERGY
+            self._attr_state_class = SensorStateClass.TOTAL
         if key.startswith("daily_"):
             self._attr_device_class = SensorDeviceClass.ENERGY
             self._attr_state_class = SensorStateClass.TOTAL
@@ -61,6 +65,8 @@ class PilotSensor(SensorEntity):
 
     @property
     def native_value(self):
+        if self.key == "annual_consumption":
+            return self.controller.annual_energy.status().get("kwh")
         if self.key.startswith("consumption_"):
             data = self.controller.consumption.result
             key = {"consumption_remaining":"remaining_kwh", "consumption_training":"training_hours", "consumption_error":"mae_kwh"}[self.key]
@@ -78,11 +84,18 @@ class PilotSensor(SensorEntity):
 
     @property
     def last_reset(self):
+        if self.key == "annual_consumption":
+            start = self.controller.annual_energy.status().get('start')
+            return datetime.fromisoformat(start) if start else None
         data = self.controller.day_budget.data
         return datetime.fromtimestamp(data["start"], timezone.utc) if self.key.startswith("daily_") and data.get("day") else None
 
     @property
     def extra_state_attributes(self):
+        if self.key == "annual_consumption":
+            result = self.controller.annual_energy.status()
+            return {key: result.get(key) for key in ('year', 'start', 'through', 'import_kwh', 'generation_kwh', 'export_kwh', 'errors')}
+
         if self.key.startswith("consumption_"):
             data = self.controller.consumption.result
             return {"mode":"observe", "training_days":data.get("training_days"), "evaluated_hours":data.get("evaluated_hours"),

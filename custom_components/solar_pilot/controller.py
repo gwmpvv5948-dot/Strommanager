@@ -23,6 +23,7 @@ from .planner_tracker import PlannerTracker
 from .ev_wake import vehicle_confirmed
 from .planner_control import apply_house_plan
 from .day_budget import DayBudgetTracker
+from .annual_tracker import AnnualEnergyTracker
 from .consumption_tracker import ConsumptionTracker
 
 
@@ -57,6 +58,7 @@ class Controller:
         self.last_car_limit = None
         self.car_wake = {}
         self.consumption = ConsumptionTracker(hass, entry, self.entities, self.settings, self.publish)
+        self.annual_energy = AnnualEnergyTracker(self)
         self.day_budget = DayBudgetTracker(hass, entry, self.entities, self.settings, self.publish)
 
     def state(self, key):
@@ -175,6 +177,12 @@ class Controller:
         await self.day_budget.async_start()
         if hasattr(self.hass, "config"):
             await self.consumption.start()
+            if self.hass.is_running:
+                await self.annual_energy.start()
+            else:
+                async def annual_started(_event):
+                    await self.annual_energy.start()
+                self.entry.async_on_unload(self.hass.bus.async_listen_once("homeassistant_started", annual_started))
             @callback
             def import_consumption(_event=None):
                 self.entry.async_create_background_task(self.hass, self.consumption.import_history(), "Strommanager consumption import")
@@ -526,6 +534,7 @@ class Controller:
         self._stopping = True
         self.planner.stopped = True
         self.consumption.stopped = True
+        await self.annual_energy.stop()
         await self.day_budget.async_stop()
         async with self.lock:
             await self.persist()
@@ -573,6 +582,7 @@ class Controller:
             if stamp:
                 source_reports[entity_id] = stamp.timestamp()
         return {
+            "annual_energy": self.annual_energy.status(),
             "solar_times": self.solar_times(),
             "energy_control": self.energy_control,
             "energy_plan": self.planner.status(dt_util.utcnow().timestamp()),
