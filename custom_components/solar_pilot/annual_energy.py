@@ -58,11 +58,11 @@ def meter_kwh(state):
     return value * {'Wh': .001, 'kWh': 1, 'MWh': 1000}[unit]
 
 
-def annual_anchors(statistics, sources, now, settings):
+def annual_anchors(statistics, sources, now, settings, year=None, period_start=None):
     """Use HA's reset-corrected sums; never mistake a lifetime state for a year."""
-    start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    start = period_start or now.replace(year=year or now.year, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     change = start.replace(year=settings.annual_change_year, month=settings.annual_change_month,
-                           day=settings.annual_change_day)
+                           day=settings.annual_change_day, hour=0, minute=0, second=0, microsecond=0)
     # The old meter's last day includes the exchange day. The new meter starts
     # at its own physical start reading, not at the first later HA observation.
     old_end = change + timedelta(days=1)
@@ -116,7 +116,7 @@ def annual_anchors(statistics, sources, now, settings):
             row['error'] = 'Widersprüchliche Zählerdifferenz'
             continue
         row.update(kwh=max(0, delta), anchor_state=last['state'], through=last['end'])
-    return dict(year=now.year, start=start.isoformat(), change=change.date().isoformat(), rows=rows)
+    return dict(year=year or now.year, start=start.isoformat(), change=change.date().isoformat(), rows=rows)
 
 
 def annual_balance(anchors, live=None):
@@ -152,3 +152,40 @@ def annual_balance(anchors, live=None):
     return {**anchors, 'rows': rows, 'kwh': round(max(0, value), 3) if value is not None else None,
             'import_kwh': imported, 'export_kwh': exported, 'generation_kwh': generated,
             'through': min(through) if through else None, 'errors': errors}
+
+
+def historical_balances(statistics, sources, now, settings):
+    """Reconstruct full years; incomplete first years use a common daily baseline."""
+    dates = [timestamp(row.get('start')) for values in statistics.values() for row in values]
+    dates = [datetime.fromtimestamp(t, now.tzinfo) for t in dates if t is not None]
+    if not dates:
+        return []
+    results = []
+    for year in range(min(d.year for d in dates), now.year):
+        end = datetime(year+1, 1, 1, tzinfo=now.tzinfo)
+        anchors = annual_anchors(statistics, sources, end, settings, year=year)
+        result = annual_balance(anchors)
+        complete = result['kwh'] is not None
+        if not complete:
+            # Do not invent January readings or extrapolate the rest of a year.
+            # Skip the first partially recorded day for every needed source.
+            starts = []
+            for row in anchors['rows']:
+                if not row['active'] or row['initial_kwh'] is not None:
+                    continue
+                candidates = [timestamp(v.get('end')) for v in statistics.get(row['entity_id'], [])
+                              if number(v.get('sum')) is not None
+                              and timestamp(v.get('end')) is not None
+                              and datetime(year,1,1,tzinfo=now.tzinfo).timestamp() <= timestamp(v.get('end')) < end.timestamp()]
+                if not candidates:
+                    starts = []
+                    break
+                starts.append(min(candidates))
+            if starts:
+                common = datetime.fromtimestamp(max(starts), now.tzinfo)
+                partial = annual_balance(annual_anchors(statistics, sources, end, settings, year=year, period_start=common))
+                if partial['kwh'] is not None:
+                    result = partial
+        results.append({'year': year, 'kwh': result['kwh'], 'complete': complete,
+                        'start': result['start'], 'end': end.isoformat(), 'errors': result['errors']})
+    return results

@@ -117,3 +117,11 @@ Die Bilanz umfasst auch Tesla und Verluste; Änderungen des Speicherfüllstands
 zwischen Jahresanfang und heute werden nicht korrigiert.
 Der neue HA-Sensor **Stromverbrauch Jahr** stellt den Wert in kWh und kompakte
 Attribute für Jahr, Datenstand, Bezug, Erzeugung, Einspeisung und Hinweise bereit.
+
+
+Unten in derselben Kachel zeigt ein kleines Balkendiagramm die vergangenen Jahre
+und das aktuelle Jahr bis heute. Frühere Kalenderjahre werden aus täglichen
+Langzeitstatistiken rekonstruiert. Fehlt der Jahresanfang, beginnt ein schraffierter
+Teiljahresbalken am ersten gemeinsamen vollständigen Tagesbeginn aller benötigten
+Quellen. Das Startdatum steht am Balken. Fehlende Monate werden nicht geschätzt;
+Jahre ohne ausreichende Daten bleiben unbekannt. Das Archiv wird täglich geladen.

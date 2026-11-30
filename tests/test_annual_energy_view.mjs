@@ -10,3 +10,9 @@ test('missing sources never fabricated as zero annual consumption',()=>{
  const html=annualEnergyCard({status:{settings:{},annual_energy:{year:2027,kwh:null,errors:['Dach: Statistik fehlt'],rows:[]}}});
  assert.match(html,/Dach: Statistik fehlt/);assert.match(html,/annual-energy-total">—/);
 });
+test('history sits in same card and distinguishes partial/full/current years',()=>{
+ const html=annualEnergyCard({status:{settings:{},annual_energy:{year:2026,kwh:4000,rows:[],history:[{year:2024,kwh:1500,complete:false,start:'2024-08-08T00:00:00+02:00'},{year:2025,kwh:4300,complete:true,start:'2025-01-01T00:00:00+01:00'}]}}});
+ assert.equal((html.match(/<section/g)||[]).length,1);
+ for(const label of ['Jahresverlauf','2024','2025','2026','ab 08.08.','ganzes Jahr','bis heute','Schraffiert = Teiljahr'])assert.ok(html.includes(label),label);
+ assert.ok(html.indexOf('annual-history')>html.indexOf('</details>'));
+});

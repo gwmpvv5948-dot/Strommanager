@@ -1,3 +1,9 @@
+## 0.1.138
+
+- Kleines Jahres-Balkendiagramm direkt unten in der Stromverbrauchs-Kachel.
+- Frühere Jahre werden aus HA-Langzeitstatistiken rekonstruiert. Vollständige Kalenderjahre, schraffierte Teiljahre mit Startdatum und das laufende Jahr bis heute sind getrennt beschriftet. Fehlende Monate werden nicht hochgerechnet.
+- Archivabruf einmal täglich im Hintergrund; bestehende Jahresbilanz und Zählerwechsel bleiben berücksichtigt.
+
 ## 0.1.137
 
 - Neue Jahresverbrauchs-Kachel: Netzbezug + Dach/Garage/Schuppen-Erzeugung − Einspeisung, jeweils ab dem 1. Januar in der HA-Zeitzone.

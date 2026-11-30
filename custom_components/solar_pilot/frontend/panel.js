@@ -1,4 +1,4 @@
-import {annualEnergyCard} from './annual-energy-view.js?v=0.1.137';
+import {annualEnergyCard} from './annual-energy-view.js?v=0.1.138';
 import {bindTeslaCard} from './tesla-card.js?v=0.1.133';
 import {energyNowCard} from './energy-now-view.js?v=0.1.133';
 import {weatherOutlookCard,bindWeatherOutlook} from "./weather-outlook-view.js?v=0.1.133";
@@ -10,7 +10,7 @@ import {consumerHeatmap} from './power-consumers.js?v=0.1.133';
 import {vehicleSilhouette} from './vehicle-art.js?v=0.1.133';
 import {sourceSettings,bindSourceSettings} from './source-settings-view.js?v=0.1.133';
 import {pvOverlay} from './pv-overlay.js?v=20261028-2';
-import {panelCSS as CSS} from './panel-styles.js?v=0.1.137';
+import {panelCSS as CSS} from './panel-styles.js?v=0.1.138';
 import {esc,fmt} from './view-format.js?v=0.1.133';
 import {consumptionBarChart,consumptionTotalBar,consumptionHistoryChart,consumptionHistoryTotal} from './consumption-chart-view.js?v=0.1.133';
 import {liveEnergy,dischargeLocked} from './live-energy.js?v=0.1.133';

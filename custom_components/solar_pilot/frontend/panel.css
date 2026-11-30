@@ -2652,3 +2652,15 @@ details summary {
 .annual-energy-rows{margin:14px 0;display:grid;gap:8px}
 .annual-energy-rows>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.annual-energy-equation{gap:7px}.annual-energy-equation strong{font-size:15px}.annual-energy-equation span{font-size:11px}.annual-energy-summary{gap:6px}}
+
+.annual-history{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.annual-history-bars{display:flex;gap:20px;align-items:flex-end;overflow-x:auto;padding:10px 0 4px}
+.annual-history-column{flex:0 0 92px;display:grid;text-align:center;gap:4px;min-width:0;font-variant-numeric:tabular-nums}
+.annual-history-value{font-size:13px;color:var(--muted)}
+.annual-history-track{height:76px;position:relative;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.annual-history-track i{display:block;width:42px;background:var(--green);border-radius:4px 4px 0 0}
+.annual-history-column.partial i{background:repeating-linear-gradient(135deg,var(--green) 0 3px,transparent 3px 6px);border:1px solid var(--green)}
+.annual-history-column.current i{opacity:.55}
+.annual-history-column strong{font-size:13px}
+.annual-history-column small{font-size:11px;color:var(--muted);white-space:nowrap}
+@media(max-width:600px){.annual-history-bars{gap:12px}.annual-history-column{flex-basis:78px}}

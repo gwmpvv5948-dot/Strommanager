@@ -95,3 +95,30 @@ class AnnualEnergyTests(unittest.TestCase):
     def test_timezone_year_boundary_not_utc_year(self):
         now,data=fixture();anchors=m.annual_anchors(data,m.ANNUAL_SOURCES,now,S)
         self.assertEqual(datetime.fromisoformat(anchors['start']).timestamp(),datetime(2025,12,31,23,tzinfo=ZoneInfo('UTC')).timestamp())
+
+class HistoricalBalancesTests(unittest.TestCase):
+    def history(self):
+        def day(end,state,total):
+            return {'start':(end-timedelta(days=1)).timestamp(),'end':end.timestamp(),'state':state,'sum':total}
+        a=datetime(2024,8,8,tzinfo=TZ);b=datetime(2025,1,1,tzinfo=TZ);c=datetime(2026,1,1,tzinfo=TZ)
+        data={}
+        for key,id in m.ANNUAL_SOURCES.items():
+            if key.endswith('_new'):continue
+            first,second=(500,1000) if 'import' in key else (200,500) if 'export' in key else (1000,2000)
+            data[id]=[day(a,100,0),day(b,100+first,first),day(c,100+first+second,first+second)]
+        return data
+
+    def test_full_2025_and_honest_partial_2024_no_current_year(self):
+        result=m.historical_balances(self.history(),m.ANNUAL_SOURCES,datetime(2026,11,30,tzinfo=TZ),S)
+        self.assertEqual([r['year'] for r in result],[2024,2025])
+        self.assertFalse(result[0]['complete']);self.assertEqual(result[0]['kwh'],3300)
+        self.assertTrue(result[0]['start'].startswith('2024-08-08'))
+        self.assertTrue(result[1]['complete']);self.assertEqual(result[1]['kwh'],6500)
+
+    def test_missing_source_stays_unknown(self):
+        data=self.history();data.pop(m.ANNUAL_SOURCES['year_shed'])
+        result=m.historical_balances(data,m.ANNUAL_SOURCES,datetime(2026,11,30,tzinfo=TZ),S)
+        self.assertTrue(all(r['kwh'] is None for r in result))
+
+    def test_no_history_no_fabricated_years(self):
+        self.assertEqual(m.historical_balances({},m.ANNUAL_SOURCES,datetime(2026,11,30,tzinfo=TZ),S),[])
