@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/gwmpvv5948-dot/Strommanager/main/custom_components/solar_pilot/brand/icon%402x.png" alt="Strommanager" width="96" height="96">
 
-**Version 0.1.96** · Home-Assistant-Integration für Photovoltaik, Hausspeicher und Tesla – mit eigener Übersicht in der Seitenleiste.
+**Version 0.1.139** · Home-Assistant-Integration für Photovoltaik, Hausspeicher und Tesla – mit eigener Übersicht in der Seitenleiste.
 
 ## Funktionen
 
@@ -11,6 +11,7 @@
 - **Lernende Verbrauchsprognose:** Lernt lokal aus Verbrauchsstunden, Uhrzeit, Wochentag und Außentemperatur. Unterstützt den Import vorhandener InfluxDB-v1-Historie und zeigt Messwerte, Prognosen und historische Vergleiche.
 - **Tesla-Ladesteuerung:** PV-Überschussladen, einstellbare Mindestladung, Speicherfreigabe und flexible Netzladung nach Erneuerbaren-Anteil. Fahrzeuglimit, Speicherreserve und Befehlsabstände werden berücksichtigt.
 - **PV und Wetter:** Solcast-Prognosen mit P50/P10, gemessener PV-Verlauf und Sieben-Tage-Ausblick für Ertrag und Wetter in Dresden.
+- **Jahresvergleich:** Netzbezug, gesamte Erzeugung und Einspeisung als Säulen, berechneter Verbrauch als gestrichelte Linie; umschaltbare Bilanzansicht und Tabelle mit Autarkie und Eigenverbrauch. Teiljahre sind schraffiert, fehlende Werte bleiben unbekannt.
 - **Bilanz und Vorteil:** Tagesbilanz der PV-Nutzung für Haus, Speicher und Tesla sowie geschätzte Ersparnis und Einspeisevergütung im Wochenvergleich.
 - **Konfiguration und Diagnose:** Entitäten, Reserven, Ladegrenzen, Tarife und Planungsgewichte direkt im Panel einstellen. Betriebsarten: Automatik, Speicher bevorzugen, nur Tesla-Mindeststand, Beobachten und Pause.
 

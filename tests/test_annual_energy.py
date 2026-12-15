@@ -113,6 +113,9 @@ class HistoricalBalancesTests(unittest.TestCase):
         self.assertEqual([r['year'] for r in result],[2024,2025])
         self.assertFalse(result[0]['complete']);self.assertEqual(result[0]['kwh'],3300)
         self.assertTrue(result[0]['start'].startswith('2024-08-08'))
+        self.assertEqual(result[0]['import_kwh'],500)
+        self.assertEqual(result[0]['generation_kwh'],3000)
+        self.assertEqual(result[0]['export_kwh'],200)
         self.assertTrue(result[1]['complete']);self.assertEqual(result[1]['kwh'],6500)
 
     def test_missing_source_stays_unknown(self):

@@ -2664,3 +2664,29 @@ details summary {
 .annual-history-column strong{font-size:13px}
 .annual-history-column small{font-size:11px;color:var(--muted);white-space:nowrap}
 @media(max-width:600px){.annual-history-bars{gap:12px}.annual-history-column{flex-basis:78px}}
+
+/* Annual meter comparison: common kWh scale, consumption as a dashed balance. */
+.annual-energy-card .card-title{flex-wrap:wrap;gap:14px}
+.annual-view-switch{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:14px}
+.annual-view-switch button{padding:9px 18px;border-radius:10px;background:transparent;color:var(--ink);border:1px solid transparent}
+.annual-view-switch button[aria-pressed=true]{background:var(--soft);border-color:var(--line);font-weight:650}
+.annual-legend{display:flex;flex-wrap:wrap;gap:12px 24px;color:var(--muted);font-size:14px;margin:20px 0 4px}
+.annual-legend span{display:inline-flex;align-items:center;gap:8px}
+.annual-legend i{width:15px;height:15px;border-radius:4px;display:inline-block}
+.annual-legend .annual-line-key{height:0;width:22px;border-top:2px dashed var(--ink);border-radius:0}
+.annual-balance-key{background:#59b99b}
+.annual-chart-scroll,.annual-table-scroll{overflow-x:auto}
+.annual-chart{width:100%;min-width:720px;display:block;color:var(--ink);font-family:inherit;margin:5px 0 16px}
+.annual-grid{stroke:var(--line);stroke-width:1}
+.annual-axis{fill:var(--muted);font-size:13px}
+.annual-bar-label{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--card-background-color,#20362c);stroke-width:4px;stroke-linejoin:round}
+.annual-year{fill:var(--ink);font-size:18px;font-weight:700}
+.annual-consumption-line{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:6 4}
+.annual-consumption-label{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:var(--card-background-color,#20362c);stroke-width:4px}
+.annual-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.annual-table th,.annual-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right}
+.annual-table thead th{color:var(--muted);font-weight:500}
+.annual-table th:first-child{text-align:left}
+.annual-table tbody th span{color:var(--muted);font-weight:400}
+.annual-import_kwh{color:#79b9eb}.annual-generation_kwh{color:#e8ba44}.annual-export_kwh{color:#b6a4ef}
+@media(max-width:600px){.annual-view-switch button{padding:8px 14px}.annual-legend{font-size:12px;gap:10px 16px}.annual-table{font-size:13px}.annual-table th,.annual-table td{padding:9px 8px}}

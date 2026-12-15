@@ -1,4 +1,4 @@
-import {annualEnergyCard} from './annual-energy-view.js?v=0.1.138';
+import {annualEnergyCard} from './annual-energy-view.js?v=0.1.139';
 import {bindTeslaCard} from './tesla-card.js?v=0.1.133';
 import {energyNowCard} from './energy-now-view.js?v=0.1.133';
 import {weatherOutlookCard,bindWeatherOutlook} from "./weather-outlook-view.js?v=0.1.133";
@@ -10,7 +10,7 @@ import {consumerHeatmap} from './power-consumers.js?v=0.1.133';
 import {vehicleSilhouette} from './vehicle-art.js?v=0.1.133';
 import {sourceSettings,bindSourceSettings} from './source-settings-view.js?v=0.1.133';
 import {pvOverlay} from './pv-overlay.js?v=20261028-2';
-import {panelCSS as CSS} from './panel-styles.js?v=0.1.138';
+import {panelCSS as CSS} from './panel-styles.js?v=0.1.139';
 import {esc,fmt} from './view-format.js?v=0.1.133';
 import {consumptionBarChart,consumptionTotalBar,consumptionHistoryChart,consumptionHistoryTotal} from './consumption-chart-view.js?v=0.1.133';
 import {liveEnergy,dischargeLocked} from './live-energy.js?v=0.1.133';
@@ -385,7 +385,7 @@ export class SolarPilotPanel extends HTMLElement {
     const anchorState=anchor?{key:anchorKey(anchor),top:anchor.getBoundingClientRect().top}:null;
     const detailKey=el=>el.classList.contains('consumer-more')?'consumer-more':`${el.className}|${el.querySelector('summary')?.textContent.trim()}`;
     const detailsOpen=new Map([...this.shadowRoot.querySelectorAll("details")].map(el=>[detailKey(el),el.open]));
-    const horizontal=[...this.shadowRoot.querySelectorAll('.chart-scroll,.days-table-scroll')].map(el=>el.scrollLeft);
+    const horizontal=[...this.shadowRoot.querySelectorAll('.chart-scroll,.days-table-scroll,.annual-chart-scroll,.annual-table-scroll')].map(el=>el.scrollLeft);
     const active=this.shadowRoot.activeElement;
     const focusKey=el=>[el.tagName,el.id,el.getAttribute('name'),el.getAttribute('data-tab'),el.getAttribute('data-consumption-info-key'),el.hasAttribute('data-consumption-info-key')?'':el.tagName==='SUMMARY'?detailKey(el.parentElement):el.textContent.trim()].join('|');
     const focused=active&&focusKey(active);
@@ -408,7 +408,8 @@ export class SolarPilotPanel extends HTMLElement {
       const restored=candidates(this.shadowRoot).find(el=>anchorKey(el)===anchorState.key);
       if(restored)scrollContainer.scrollTop+=restored.getBoundingClientRect().top-anchorState.top;
     }
-    if(!resetScroll)this.shadowRoot.querySelectorAll('.chart-scroll,.days-table-scroll').forEach((el,i)=>{el.scrollLeft=horizontal[i]||0;});
+    if(!resetScroll)this.shadowRoot.querySelectorAll('.chart-scroll,.days-table-scroll,.annual-chart-scroll,.annual-table-scroll').forEach((el,i)=>{el.scrollLeft=horizontal[i]||0;});
+    this.shadowRoot.querySelectorAll('[data-annual-view]').forEach(el=>el.onclick=()=>{this.annualView=el.dataset.annualView;this.render();});
     this.shadowRoot.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{this.tab=el.dataset.tab;this.render(true);});
     this.shadowRoot.querySelectorAll('[data-consumption-view]').forEach(el=>el.onclick=()=>{
       this.consumptionView=el.dataset.consumptionView;

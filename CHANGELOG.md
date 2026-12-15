@@ -1,3 +1,8 @@
+## 0.1.139
+
+- Jahresvergleich wie im Mockup: Netzbezug, gesamte Erzeugung und Einspeisung als Säulen; Verbrauch als gestrichelte Bilanzlinie. Umschaltung auf Verbrauchsbalken über „Bilanz“.
+- Jahrestabelle mit Autarkie und Eigenverbrauch; echte historische Zähleranteile aus HA-Statistiken. Teiljahre sind schraffiert, fehlende Werte bleiben unbekannt.
+
 ## 0.1.138
 
 - Kleines Jahres-Balkendiagramm direkt unten in der Stromverbrauchs-Kachel.

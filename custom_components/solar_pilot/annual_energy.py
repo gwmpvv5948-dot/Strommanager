@@ -187,5 +187,7 @@ def historical_balances(statistics, sources, now, settings):
                 if partial['kwh'] is not None:
                     result = partial
         results.append({'year': year, 'kwh': result['kwh'], 'complete': complete,
-                        'start': result['start'], 'end': end.isoformat(), 'errors': result['errors']})
+                        'start': result['start'], 'end': end.isoformat(), 'errors': result['errors'],
+                        'import_kwh': result['import_kwh'], 'generation_kwh': result['generation_kwh'],
+                        'export_kwh': result['export_kwh']})
     return results
